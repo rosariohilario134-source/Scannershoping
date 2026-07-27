@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechStore | Modern E-commerce</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --gradient: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 40px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Container Principal */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    /* Banner Principal */
+    .hero {
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.1) 0%, rgba(15, 23, 42, 0) 100%), var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Categorias com Scroll Horizontal Suave */
+    .categories-scroll {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .categories-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .btn-category {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-category.active {
+      background: var(--gradient);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    /* Grid de Produtos Responsiva */
+    .products-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .products-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    /* Card de Produto */
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .image-wrapper {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      background: #020617;
+      overflow: hidden;
+    }
+
+    .image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(8px);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .product-info {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+
+    .product-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .product-action {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+    }
+
+    .price {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .btn-buy {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-buy:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand">NEXUS<span>TECH</span></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Inovação em cada detalhe</h1>
+      <p>Explore a linha completa de tecnologia, mobilidade e equipamentos avançados.</p>
+    </div>
+
+    <!-- Categorias -->
+    <div class="categories-scroll">
+      <button class="btn-category active" onclick="filterCategory('all', this)">Todos os produtos</button>
+      <button class="btn-category" onclick="filterCategory('celular', this)">Celulares</button>
+      <button class="btn-category" onclick="filterCategory('pc', this)">Computadores</button>
+      <button class="btn-category" onclick="filterCategory('veiculo', this)">Veículos</button>
+      <button class="btn-category" onclick="filterCategory('camera', this)">Câmeras</button>
+    </div>
+
+    <!-- Grid de Produtos -->
+    <div class="products-grid" id="products-container"></div>
+  </main>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        title: "Smartphone Pro Max 256GB",
+        category: "celular",
+        price: "R$ 7.999",
+        image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 2,
+        title: "Smartphone Foldable 512GB",
+        category: "celular",
+        price: "R$ 9.499",
+        image: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 3,
+        title: "Notebook Ultrafino 16\" M-Series",
+        category: "pc",
+        price: "R$ 14.200",
+        image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 4,
+        title: "Workstation Gamer RTX 4090",
+        category: "pc",
+        price: "R$ 18.900",
+        image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 5,
+        title: "Sedan Elétrico Autônomo 2026",
+        category: "veiculo",
+        price: "R$ 290.000",
+        image: "https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 6,
+        title: "SUV Híbrido Esportivo",
+        category: "veiculo",
+        price: "R$ 410.000",
+        image: "https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 7,
+        title: "Câmera Mirrorless Full Frame 8K",
+        category: "camera",
+        price: "R$ 18.500",
+        image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 8,
+        title: "Câmera Cinema Rígida 4K Professional",
+        category: "camera",
+        price: "R$ 24.000",
+        image: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    function renderProducts(items) {
+      const container = document.getElementById("products-container");
+      container.innerHTML = "";
+
+      items.forEach(product => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+        card.innerHTML = `
+          <div class="image-wrapper">
+            <span class="badge">${product.category}</span>
+            <img src="${product.image}" alt="${product.title}" loading="lazy">
+          </div>
+          <div class="product-info">
+            <h2 class="product-title">${product.title}</h2>
+            <div class="product-action">
+              <span class="price">${product.price}</span>
+              <button class="btn-buy" onclick="addToCart('${product.title}')">Comprar</button>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function filterCategory(category, element) {
+      document.querySelectorAll('.btn-category').forEach(btn => btn.classList.remove('active'));
+      element.classList.add('active');
+
+      if (category === 'all') {
+        renderProducts(products);
+      } else {
+        renderProducts(products.filter(p => p.category === category));
+      }
+    }
+
+    function addToCart(title) {
+      alert(`${title} foi adicionado ao carrinho!`);
+    }
+
+    renderProducts(products);
+  </script>
+</body>
+</html>
